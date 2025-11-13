@@ -8,26 +8,69 @@ const input = document.querySelector('input')
 const options = document.querySelector('.options');
 const audio = document.getElementById('robot')
 
+// Toast notification function
+function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
 
 const addRespond = (e)=>{
-e.preventDefault();
-// nie odświeża strony
-console.log(input.value);
-responds.push(input.value);
-console.log(responds);
+    if (e) e.preventDefault();
+    
+    const value = input.value.trim();
+    
+    // Walidacja - sprawdzenie czy nie jest puste
+    if (!value) {
+        showToast('Nie można dodać pustej opcji!', 'error');
+        return;
+    }
+    
+    // Walidacja - sprawdzenie duplikatów
+    if (responds.includes(value)) {
+        showToast('Ta opcja już istnieje!', 'error');
+        input.value = "";
+        return;
+    }
+    
+    // Dodanie opcji
+    responds.push(value);
     const li = document.createElement('li');
-    li.textContent = input.value;
-    options.appendChild(li)
-
-
-// alert(`dodano poprawnie ${input.value}`)
-input.value = "";
+    li.textContent = value;
+    options.appendChild(li);
+    
+    showToast(`Dodano: ${value}`, 'success');
+    input.value = "";
 }
 
 
 add.addEventListener('click', addRespond)
+
+// Obsługa klawiatury - Enter dodaje opcję
+input.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        addRespond(e);
+    }
+});
+
+// Obsługa klawiatury - Escape czyści input
+input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        input.value = "";
+        input.blur();
+    }
+});
+
 clean.addEventListener('click', ()=>{
-    let responds = ['']
+    responds = [];
+    options.innerHTML = '';
+    showToast('Lista opcji została wyczyszczona', 'info');
 })
 
 
@@ -79,20 +122,27 @@ showAdvaice.addEventListener('click', ()=>{
 })
 
 const show = ()=>{
-   console.log(responds.length)
+   if (responds.length === 0) {
+       showToast('Najpierw dodaj opcje!', 'error');
+       return;
+   }
+   
    const indexText = Math.floor(Math.random() * responds.length);
-   console.log(responds.length)
-   h1.style.transition = 'opacity 0.2s ease-in-out';
+   h1.style.transition = 'opacity 0.3s ease-in-out, transform 0.3s ease';
    h1.style.opacity = 0;
+   h1.style.transform = 'scale(0.8)';
+   
    setTimeout(() => {
-    h1.textContent = responds[indexText]
+    h1.textContent = responds[indexText];
     h1.style.opacity = 1;
+    h1.style.transform = 'scale(1)';
     document.body.style.cursor = 'default';
     master.remove(bars());
     master.remove(move());
-        setTimeout(() => {
+    showToast(`Wybrano: ${responds[indexText]}`, 'success');
+    
+    setTimeout(() => {
       clean.click(); // Wywołanie akcji przycisku clean
     }, 5000)
   }, 2000);
-   
 }
