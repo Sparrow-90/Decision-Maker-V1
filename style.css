@@ -29,6 +29,37 @@
     --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
     --glass-blur: blur(20px);
     
+    /* Zaawansowane cienie z kolorowymi akcentami */
+    --glass-shadow-advanced: 
+        0 8px 32px 0 rgba(0, 0, 0, 0.6),
+        0 4px 16px 0 rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    --glass-shadow-hover: 
+        0 12px 48px 0 rgba(0, 0, 0, 0.7),
+        0 6px 24px 0 rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    
+    /* Kolorowe cienie dla różnych sekcji */
+    --glass-shadow-blue: 
+        0 8px 32px 0 rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(96, 165, 250, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    --glass-shadow-cyan: 
+        0 8px 32px 0 rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(34, 211, 238, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    --glass-shadow-purple: 
+        0 8px 32px 0 rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(167, 139, 250, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    /* Easing functions dla płynnych przejść */
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
     /* Gradient tła - ciemny kosmiczny */
     --primary-gradient: linear-gradient(135deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 50%, var(--bg-dark-3) 100%);
 }
@@ -163,19 +194,42 @@ section{
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
+    box-shadow: var(--glass-shadow-advanced);
     border-radius: 20px;
     margin: 20px;
     flex:1;
-    transition: all 0.3s ease;
+    transition: all 0.4s var(--ease-smooth);
     position: relative;
     z-index: 1;
+    overflow: hidden;
+}
+
+.input-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(96, 165, 250, 0.1) 0%, 
+        transparent 50%, 
+        rgba(34, 211, 238, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-smooth);
+    pointer-events: none;
+    z-index: -1;
 }
 
 .input-container:hover {
     background: var(--glass-bg-hover);
-    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 0 0 30px var(--glow-blue);
-    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: var(--glass-shadow-blue);
+    border-color: rgba(96, 165, 250, 0.4);
+    transform: translateY(-2px);
+}
+
+.input-container:hover::before {
+    opacity: 1;
 }
 
 .robot-container{
@@ -185,46 +239,143 @@ section{
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
+    box-shadow: var(--glass-shadow-advanced);
     border-radius: 20px;
     margin: 20px;
     flex: 1;
     width: 100%;
     justify-content: center;
     align-items: center;
-    transition: all 0.3s ease;
+    transition: all 0.4s var(--ease-smooth);
     position: relative;
     z-index: 1;
-}
-
-.robot-container:hover {
-    background: var(--glass-bg-hover);
-    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 0 0 30px var(--glow-cyan);
-    border-color: rgba(255, 255, 255, 0.25);
+    overflow: hidden;
 }
 
 .robot-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(34, 211, 238, 0.15) 0%, 
+        transparent 50%, 
+        rgba(96, 165, 250, 0.15) 100%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-smooth);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.robot-container > div::after {
     content: '';
     position: absolute;
     top: -2px;
     left: -2px;
     right: -2px;
     bottom: -2px;
-    background: linear-gradient(45deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+    background: linear-gradient(45deg, 
+        rgba(34, 211, 238, 0.3), 
+        rgba(96, 165, 250, 0.2),
+        rgba(34, 211, 238, 0.3));
     border-radius: 20px;
-    z-index: -1;
+    z-index: -2;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.4s var(--ease-smooth);
+    filter: blur(10px);
+}
+
+.robot-container:hover {
+    background: var(--glass-bg-hover);
+    box-shadow: var(--glass-shadow-cyan);
+    border-color: rgba(34, 211, 238, 0.5);
+    transform: translateY(-2px);
 }
 
 .robot-container:hover::before {
     opacity: 1;
 }
 
+.robot-container:hover > div::after {
+    opacity: 0.6;
+}
+
 .robot-container svg{
     width: 70%;
     height: 70vmin;
     filter: drop-shadow(2px 8px 10px rgba(0, 0, 0, 0.548));
+    position: relative;
+    z-index: 1;
+}
+
+/* Aura wokół robota - pulsujące świecenie */
+.robot-container > div {
+    position: relative;
+}
+
+.robot-container > div::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(ellipse at center,
+        rgba(34, 211, 238, 0.4) 0%,
+        rgba(96, 165, 250, 0.3) 30%,
+        rgba(34, 211, 238, 0.2) 50%,
+        transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    animation: auraPulse 3s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(30px);
+}
+
+/* Dodatkowa warstwa aury dla większej głębi - używamy istniejącego ::after dla hover */
+.robot-container::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center,
+        rgba(96, 165, 250, 0.2) 0%,
+        rgba(34, 211, 238, 0.15) 40%,
+        transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    animation: auraPulseSlow 4s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(40px);
+    opacity: 1;
+}
+
+@keyframes auraPulse {
+    0%, 100% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+@keyframes auraPulseSlow {
+    0%, 100% {
+        opacity: 0.4;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    50% {
+        opacity: 0.7;
+        transform: translate(-50%, -50%) scale(1.05);
+    }
 }
 
 .advice-container{
@@ -235,21 +386,44 @@ section{
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
+    box-shadow: var(--glass-shadow-advanced);
     border-radius: 20px;
     margin: 20px;
     flex: 1;
     color: white;
     font-size: 3rem;
-    transition: all 0.3s ease;
+    transition: all 0.4s var(--ease-smooth);
     position: relative;
     z-index: 1;
+    overflow: hidden;
+}
+
+.advice-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(167, 139, 250, 0.15) 0%, 
+        transparent 50%, 
+        rgba(244, 114, 182, 0.15) 100%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-smooth);
+    pointer-events: none;
+    z-index: -1;
 }
 
 .advice-container:hover {
     background: var(--glass-bg-hover);
-    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 0 0 30px var(--glow-purple);
-    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: var(--glass-shadow-purple);
+    border-color: rgba(167, 139, 250, 0.5);
+    transform: translateY(-2px);
+}
+
+.advice-container:hover::before {
+    opacity: 1;
 }
 
 #elements{
@@ -305,7 +479,10 @@ input::placeholder {
 input:focus{
     background: var(--glass-bg-hover);
     border: 1px solid var(--accent-cyan);
-    box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.6), 0 0 20px var(--glow-cyan);
+    box-shadow: 
+        0 8px 24px 0 rgba(0, 0, 0, 0.6),
+        0 0 20px var(--glow-cyan),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
     outline: none;
     transform: translateY(-2px);
 }
@@ -393,21 +570,45 @@ button{
     width: 90%;
     height: 50%;
     border-radius: 45px;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
     padding: 20px;
     margin-left: 5%;
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-    transition: all 0.3s ease;
+    box-shadow: var(--glass-shadow-advanced);
+    transition: all 0.4s var(--ease-smooth);
     overflow-y: auto;
+    position: relative;
+}
+
+.display-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(34, 211, 238, 0.1) 0%, 
+        transparent 50%, 
+        rgba(96, 165, 250, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-smooth);
+    pointer-events: none;
+    border-radius: 45px;
+    z-index: -1;
 }
 
 .display-section:hover {
     background: var(--glass-bg-hover);
-    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 0 0 25px rgba(34, 211, 238, 0.2);
-    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: var(--glass-shadow-cyan);
+    border-color: rgba(34, 211, 238, 0.4);
+    transform: translateY(-2px);
+}
+
+.display-section:hover::before {
+    opacity: 1;
 }
 
 li{
@@ -417,19 +618,43 @@ li{
     text-shadow: 2px 1px 5px rgba(0, 0, 0, 0.555);
     padding: 10px;
     margin: 5px 0;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
     border-radius: 10px;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
+    transition: all 0.4s var(--ease-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(34, 211, 238, 0.2), 
+        transparent);
+    transition: left 0.5s var(--ease-smooth);
+    z-index: -1;
 }
 
 li:hover {
-    background: var(--glass-bg-hover);
+    background: rgba(255, 255, 255, 0.1);
     transform: translateX(5px);
-    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.4), 0 0 15px rgba(34, 211, 238, 0.2);
-    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 
+        0 4px 16px 0 rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(34, 211, 238, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-color: rgba(34, 211, 238, 0.4);
+}
+
+li:hover::before {
+    left: 100%;
 }
 
 /* Toast Notifications */
